@@ -200,9 +200,13 @@ def response_metrics(result: SimulationResult) -> dict[str, float]:
     p = result.params
     mask = result.t >= p.step_time
     target = p.dnz_step
-    final_error = float(result.dnz[-1] - target)
-    peak = float(np.max(result.dnz[mask]))
-    overshoot_pct = max(0.0, (peak - target) / target * 100.0) if target else 0.0
+    if np.any(mask):
+        final_error = float(result.dnz[-1] - target)
+        response = result.dnz[mask]
+        peak = float(np.min(response) if target < 0 else np.max(response))
+        overshoot_pct = max(0.0, (peak - target) / target * 100.0) if target else 0.0
+    else:
+        final_error = peak = overshoot_pct = float("nan")
 
     band = 0.02 * abs(target)
     settling_time = float("nan")
