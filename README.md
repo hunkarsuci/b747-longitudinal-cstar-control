@@ -52,3 +52,7 @@ The [tests](tests/test_cstar_b747.py) check state-space dimensions and the heave
 The plant is a linear perturbation model around a fixed condition. There is no automatic re-trim, gain schedule, turbulence, sensor noise, aeroelasticity, or independent aircraft data comparison. The elevator is a simplified second-order actuator. The plots and single step case support inspection of this implementation; they do not establish robustness or certification suitability. A stronger follow-up would sweep trim speed, mass/inertia, actuator bandwidth, and command amplitude with explicit pass/fail metrics.
 
 MIT licensed; see [LICENSE](LICENSE). This model is for study and must not be used for real aircraft control.
+
+## Parameter sweep
+
+Run `python src/sweep_metrics.py > sweep.csv` for signed command and actuator natural-frequency comparisons over a 12 s simulation. A NaN settling time indicates that the final 2% band was never maintained. These are simulated response metrics, not validated aircraft limits.
